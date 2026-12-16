@@ -1,0 +1,49 @@
+# Android / Gradle / Kotlin
+# 可提交并应保留：源代码、gradlew.bat、
+# gradle/wrapper/gradle-wrapper.properties、
+# gradle/wrapper/gradle-wrapper.jar（仓库里已有该 jar）、
+# .idea/runConfigurations/app.xml
+
+# Gradle
+.gradle/
+**/build/
+gradle.properties
+
+# 本机 SDK 路径
+local.properties
+
+# 构建产物
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+
+# 签名，不要入库
+*.jks
+*.keystore
+
+# NDK / CMake 产物（本工程编译不依赖 NDK）
+.externalNativeBuild/
+.cxx/
+captures/
+
+# 日志与系统文件
+*.log
+hs_err_pid*
+replay_pid*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Kotlin / JVM
+.kotlin/
+*.hprof
+*.class
+
+# IntelliJ / Android Studio 模块文件
+*.iml
+
+# .idea 中不入库的个人与生成文件
+.idea/
+
