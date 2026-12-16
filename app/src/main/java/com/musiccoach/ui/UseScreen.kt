@@ -178,11 +178,15 @@ private fun PracticePane(session: CoachSession) {
             }
     }
 
-    LaunchedEffect(returnAt) {
+    // 回看时没在唱就停住；继续唱了才回到最右侧。
+    val singing = session.followMidi != null
+
+    LaunchedEffect(returnAt, singing) {
         val deadline = returnAt ?: return@LaunchedEffect
+        if (!singing) return@LaunchedEffect
         val wait = deadline - SystemClock.uptimeMillis()
         if (wait > 0) delay(wait)
-        if (session.listening) {
+        if (session.listening && session.followMidi != null) {
             pinnedState.value = null
             returnState.value = null
         }

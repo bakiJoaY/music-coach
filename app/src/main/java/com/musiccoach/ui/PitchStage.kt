@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.musiccoach.audio.PitchMath
-import kotlin.math.abs
 import com.musiccoach.session.CoachSession
 import com.musiccoach.ui.theme.Amber
 import com.musiccoach.ui.theme.Bg
@@ -73,23 +72,20 @@ fun PitchStage(
         modifier
             .fillMaxSize()
             .pointerInput(Unit) {
-                var movedX = 0f
                 detectDragGestures(
                     onDragStart = {
-                        movedX = 0f
                         scrollActiveState.value(true)
                     },
                     onDragEnd = {
                         scrollActiveState.value(false)
-                        if (abs(movedX) > viewConfiguration.touchSlop) panEndState.value()
+                        panEndState.value()
                     },
                     onDragCancel = {
                         scrollActiveState.value(false)
-                        if (abs(movedX) > viewConfiguration.touchSlop) panEndState.value()
+                        panEndState.value()
                     },
                     onDrag = { change, dragAmount ->
                         change.consume()
-                        movedX += dragAmount.x
                         val row = rowHeightState.value.coerceAtLeast(1f)
                         scrollState.value(dragAmount.y / row)
                         val scale = pxPerMsState.value.coerceAtLeast(0.02f)

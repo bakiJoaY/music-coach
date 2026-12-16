@@ -47,3 +47,5 @@ desktop.ini
 # .idea 中不入库的个人与生成文件
 .idea/
 
+.vscode/
+
